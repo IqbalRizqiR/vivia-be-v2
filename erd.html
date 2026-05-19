@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViviaShop — Optimized ERD</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--text:#e0e0e0;--muted:#888;--accent:#7c5cfc;--accent2:#5ce0d8;--green:#34d399;--red:#f87171;--yellow:#fbbf24;--blue:#60a5fa;--pink:#f472b6;--orange:#fb923c}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+nav{width:240px;background:var(--card);border-right:1px solid var(--border);padding:20px 0;position:fixed;height:100vh;overflow-y:auto;z-index:10}
+nav h1{font-size:16px;padding:0 20px 16px;border-bottom:1px solid var(--border);color:var(--accent)}
+nav h1 span{color:var(--accent2);font-weight:400;font-size:12px;display:block;margin-top:4px}
+nav a{display:flex;align-items:center;gap:8px;padding:10px 20px;color:var(--muted);text-decoration:none;font-size:13px;transition:all .2s}
+nav a:hover,nav a.active{color:var(--text);background:rgba(124,92,252,.08)}
+nav a .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+main{margin-left:240px;flex:1;padding:40px}
+.section{margin-bottom:60px;scroll-margin-top:20px}
+.section h2{font-size:22px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.section h2 .badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.section p.desc{color:var(--muted);font-size:13px;margin-bottom:20px}
+.mermaid{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;overflow-x:auto}
+.legend{display:flex;gap:24px;flex-wrap:wrap;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:40px;font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat .val{font-size:28px;font-weight:700;color:var(--accent)}
+.stat .lbl{font-size:11px;color:var(--muted);margin-top:4px}
+.changes{font-size:12px;margin-bottom:40px}
+.changes table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+.changes th{background:#1a1a2e;text-align:left;padding:10px 14px;font-size:11px;text-transform:uppercase;color:var(--muted)}
+.changes td{padding:8px 14px;border-top:1px solid var(--border)}
+.changes .new{color:var(--green)}.changes .drop{color:var(--red)}.changes .rename{color:var(--yellow)}.changes .modify{color:var(--blue)}
+</style>
+</head>
+<body>
+<nav>
+  <h1>ViviaShop ERD<span>Optimized Schema</span></h1>
+  <a href="#overview" class="active"><span class="dot" style="background:var(--accent)"></span>Overview</a>
+  <a href="#auth"><span class="dot" style="background:var(--green)"></span>Users & Auth</a>
+  <a href="#catalog"><span class="dot" style="background:var(--blue)"></span>Product Catalog</a>
+  <a href="#orders"><span class="dot" style="background:var(--orange)"></span>Orders & Payments</a>
+  <a href="#print"><span class="dot" style="background:var(--pink)"></span>Print Service</a>
+  <a href="#procurement"><span class="dot" style="background:var(--yellow)"></span>Procurement</a>
+  <a href="#hr"><span class="dot" style="background:var(--red)"></span>Employee HR</a>
+  <a href="#cms"><span class="dot" style="background:var(--accent2)"></span>CMS & Misc</a>
+</nav>
+<main>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+<h2>Database Overview</h2>
+<p class="desc">Optimized schema — 42 tables, 50 FK constraints, all anomalies fixed, Apple-style attribute pricing</p>
+<div class="stats">
+  <div class="stat"><div class="val">43</div><div class="lbl">Total Tables</div></div>
+  <div class="stat"><div class="val">52</div><div class="lbl">FK Constraints</div></div>
+  <div class="stat"><div class="val">+6</div><div class="lbl">New Tables</div></div>
+  <div class="stat"><div class="val">-5</div><div class="lbl">Dropped Tables</div></div>
+  <div class="stat"><div class="val">0</div><div class="lbl">Mixed Language</div></div>
+  <div class="stat"><div class="val">0</div><div class="lbl">INT Currency</div></div>
+</div>
+<div class="legend">
+  <span><span class="dot" style="background:var(--green)"></span> Users & Auth (3)</span>
+  <span><span class="dot" style="background:var(--blue)"></span> Product Catalog (14)</span>
+  <span><span class="dot" style="background:var(--orange)"></span> Orders & Payments (5)</span>
+  <span><span class="dot" style="background:var(--pink)"></span> Print Service (5)</span>
+  <span><span class="dot" style="background:var(--yellow)"></span> Procurement & Inventory (5)</span>
+  <span><span class="dot" style="background:var(--red)"></span> Employee HR (3)</span>
+  <span><span class="dot" style="background:var(--accent2)"></span> CMS & Misc (4)</span>
+  <span><span class="dot" style="background:var(--muted)"></span> Framework (4)</span>
+</div>
+<div class="changes">
+<table>
+<tr><th>Action</th><th>Table</th><th>Reason</th></tr>
+<tr><td class="new">✨ NEW</td><td>addresses</td><td>Centralized address storage — replaces 18 duplicated columns</td></tr>
+<tr><td class="new">✨ NEW</td><td>employees</td><td>Proper entity — replaces ghost string references</td></tr>
+<tr><td class="new">✨ NEW</td><td>product_links</td><td>1NF fix — replaces link1/link2/link3</td></tr>
+<tr><td class="new">✨ NEW</td><td>order_shipping_adjustments</td><td>Audit trail — replaces 10 columns on orders</td></tr>
+<tr><td class="new">✨ NEW</td><td>variant_attribute_options</td><td>Proper FK pivot — replaces key-value variant_attributes</td></tr>
+<tr><td class="new">✨ NEW</td><td>product_attributes</td><td>Per-product attribute config — is_variant flag replaces global is_configurable</td></tr>
+<tr><td class="drop">🗑 DROP</td><td>product_inventories</td><td>Redundant — product_variants.stock is source of truth</td></tr>
+<tr><td class="drop">🗑 DROP</td><td>rekaman_stoks</td><td>Redundant — replaced by stock_movements</td></tr>
+<tr><td class="drop">🗑 DROP</td><td>password_resets</td><td>Duplicate of password_reset_tokens</td></tr>
+<tr><td class="drop">🗑 DROP</td><td>attribute_variants</td><td>Unnecessary middle layer — options link directly to attributes</td></tr>
+<tr><td class="drop">🗑 DROP</td><td>variant_attributes</td><td>Key-value strings — replaced by variant_attribute_options with FKs</td></tr>
+<tr><td class="modify">✏️ MODIFY</td><td>attributes</td><td>Removed is_configurable (moved to product_attributes.is_variant)</td></tr>
+<tr><td class="modify">✏️ MODIFY</td><td>attribute_options</td><td>Added price_adjustment, is_default, is_premium; FK now points to attributes directly</td></tr>
+<tr><td class="modify">✏️ MODIFY</td><td>products</td><td>Removed type (unused), parent_id (redundant with product_variants), total_stock, link1/2/3</td></tr>
+<tr><td class="modify">✏️ MODIFY</td><td>product_attribute_values</td><td>Added attribute_option_id FK — no more raw text for select attributes</td></tr>
+<tr><td class="rename">🔄 RENAME</td><td>pembelians → purchases</td><td>English naming convention</td></tr>
+<tr><td class="rename">🔄 RENAME</td><td>pembelian_details → purchase_items</td><td>English naming convention</td></tr>
+<tr><td class="rename">🔄 RENAME</td><td>pengeluarans → expenses</td><td>English naming convention</td></tr>
+</table>
+</div>
+
+<pre class="mermaid">
+erDiagram
+    users ||--o{ addresses : "has"
+    users ||--o{ orders : "places"
+    users ||--o{ products : "creates"
+    users ||--o{ wish_lists : "has"
+    users ||--o{ slides : "manages"
+    employees }o--o| users : "linked"
+    employees ||--o{ employee_performances : "tracked"
+    employees ||--o{ employee_bonuses : "receives"
+    addresses }o--o{ orders : "ship to"
+    addresses }o--o{ shipments : "deliver to"
+    orders ||--o{ order_items : "contains"
+    orders ||--o{ payments : "paid via"
+    orders ||--o{ shipments : "shipped"
+    orders ||--o{ order_shipping_adjustments : "adjusted"
+    orders ||--o{ employee_performances : "tracks"
+    orders }o--o| employees : "handled by"
+    order_items }o--|| products : "product"
+    order_items }o--o| product_variants : "variant"
+    products }o--o| brands : "brand"
+    products }o--o| products : "parent"
+    products ||--o{ product_links : "links"
+    products ||--o{ product_variants : "variants"
+    products ||--o{ product_images : "images"
+    products ||--o{ product_categories : "M2M"
+    products ||--o{ product_attribute_values : "EAV"
+    products ||--o{ stock_movements : "stock"
+    categories ||--o{ product_categories : "M2M"
+    categories }o--o| categories : "parent"
+    product_variants ||--o{ variant_attribute_options : "defined by"
+    product_variants ||--o{ stock_movements : "tracked"
+    product_variants ||--o{ purchase_items : "purchased"
+    attributes ||--o{ attribute_options : "has options"
+    attributes ||--o{ product_attribute_values : "values"
+    attributes ||--o{ variant_attribute_options : "defines variants"
+    attribute_options ||--o{ variant_attribute_options : "selected as"
+    attribute_options ||--o{ product_attribute_values : "selected as"
+    suppliers ||--o{ purchases : "supplies"
+    purchases ||--o{ purchase_items : "items"
+    purchase_items }o--|| products : "product"
+    print_sessions ||--o{ print_orders : "has"
+    print_sessions ||--o{ print_files : "files"
+    print_orders ||--o{ print_files : "files"
+    print_orders }o--|| products : "paper"
+    print_orders }o--|| product_variants : "variant"
+    users ||--o{ employee_bonuses : "gives"
+</pre>
+</section>
+
+<!-- USERS & AUTH -->
+<section class="section" id="auth">
+<h2><span class="badge" style="background:rgba(52,211,153,.15);color:var(--green)">Domain</span> Users & Auth</h2>
+<p class="desc">3 tables — users, addresses (NEW), employees (NEW)</p>
+<pre class="mermaid">
+erDiagram
+    users {
+        bigint id PK
+        varchar_100 name
+        varchar_150 email UK
+        timestamp email_verified_at
+        varchar password
+        varchar_100 remember_token
+        varchar instagram_access_token
+        tinyint is_admin
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at "NEW"
+    }
+    addresses {
+        bigint id PK "NEW TABLE"
+        bigint user_id FK
+        varchar_50 label
+        varchar_100 first_name
+        varchar_100 last_name
+        varchar_20 phone
+        varchar_150 email
+        varchar address_line_1
+        varchar address_line_2
+        int province_id
+        int city_id
+        int district_id
+        varchar_10 postcode "NOT int"
+        tinyint is_default
+        timestamp created_at
+        timestamp updated_at
+    }
+    employees {
+        bigint id PK "NEW TABLE"
+        bigint user_id FK
+        varchar_100 name
+        varchar_20 phone
+        varchar_50 position
+        tinyint is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+    users ||--o{ addresses : "has"
+    employees }o--o| users : "linked to"
+</pre>
+</section>
+
+<!-- PRODUCT CATALOG -->
+<section class="section" id="catalog">
+<h2><span class="badge" style="background:rgba(96,165,250,.15);color:var(--blue)">Domain</span> Product Catalog</h2>
+<p class="desc">14 tables — products, variants, categories, brands, attributes (EAV + Apple-style pricing), images, links, product_attributes (NEW pivot)</p>
+<pre class="mermaid">
+erDiagram
+    products {
+        bigint id PK
+        varchar_64 sku UK
+        varchar name
+        varchar slug UK
+        decimal_15_2 price
+        decimal_15_2 base_price "configurator starts here"
+        decimal_15_2 purchase_price "renamed harga_beli"
+        decimal_10_2 weight
+        decimal_10_2 length
+        decimal_10_2 width
+        decimal_10_2 height
+        varchar_50 barcode UK "was bigint"
+        text short_description
+        text description
+        enum status "draft active inactive archived"
+        tinyint is_featured
+        tinyint is_print_service
+        tinyint is_smart_print_enabled
+        int sold_count
+        decimal_3_2 rating
+        bigint user_id FK
+        bigint brand_id FK
+        timestamp deleted_at "NEW"
+    }
+    product_attributes {
+        bigint id PK "NEW — per-product config"
+        bigint product_id FK
+        bigint attribute_id FK
+        tinyint is_variant "true = configurable for THIS product"
+    }
+    product_links {
+        bigint id PK "NEW TABLE"
+        bigint product_id FK
+        varchar_500 url
+        varchar_100 label
+        tinyint sort_order
+    }
+    product_variants {
+        bigint id PK
+        bigint product_id FK
+        varchar_64 sku UK
+        varchar name
+        decimal_15_2 price "base + sum of adjustments"
+        decimal_15_2 purchase_price
+        int stock "SOURCE OF TRUTH"
+        decimal_10_2 weight
+        decimal_10_2 length
+        decimal_10_2 width
+        decimal_10_2 height
+        varchar_50 barcode
+        varchar print_type
+        varchar paper_size
+        tinyint is_active
+        int min_stock_threshold
+    }
+    variant_attribute_options {
+        bigint id PK "NEW — replaces variant_attributes"
+        bigint variant_id FK "product_variants.id"
+        bigint attribute_id FK "attributes.id"
+        bigint attribute_option_id FK "attribute_options.id"
+    }
+    brands {
+        bigint id PK
+        varchar name
+        varchar slug UK
+        text description
+        varchar image
+        tinyint is_active
+    }
+    categories {
+        bigint id PK
+        varchar name
+        varchar slug
+        bigint parent_id FK
+    }
+    product_categories {
+        bigint id PK
+        bigint product_id FK
+        bigint category_id FK
+    }
+    product_images {
+        bigint id PK
+        text path
+        varchar extra_large
+        varchar large
+        varchar medium
+        varchar small
+        bigint product_id FK
+    }
+    attributes {
+        bigint id PK
+        varchar_50 code UK "color, size, memory"
+        varchar_100 name "Warna, Ukuran, Memory"
+        enum type "select text number boolean date"
+        varchar validation
+        tinyint is_required
+        tinyint is_filterable
+    }
+    attribute_options {
+        bigint id PK
+        bigint attribute_id FK "DIRECT — no middle layer"
+        varchar_100 name "Merah, XL, 32GB"
+        decimal_15_2 price_adjustment "NEW — 0 means included"
+        tinyint is_default "NEW — the included option"
+        tinyint is_premium "NEW — show premium badge"
+        int sort_order
+    }
+    product_attribute_values {
+        bigint id PK
+        bigint product_id FK
+        bigint attribute_id FK
+        bigint attribute_option_id FK "NEW — for select type"
+        text text_value "for type text only"
+        int integer_value "for type number only"
+        tinyint boolean_value "for type boolean only"
+        decimal float_value "for type decimal only"
+        datetime datetime_value "for type date only"
+    }
+    products }o--o| brands : "brand"
+    products ||--o{ product_attributes : "has attributes"
+    products ||--o{ product_links : "links"
+    products ||--o{ product_variants : "variants"
+    products ||--o{ product_images : "images"
+    products ||--o{ product_categories : "M2M"
+    products ||--o{ product_attribute_values : "EAV values"
+    categories ||--o{ product_categories : "M2M"
+    categories }o--o| categories : "parent"
+    product_variants ||--o{ variant_attribute_options : "defined by"
+    attributes ||--o{ product_attributes : "assigned to"
+    attributes ||--o{ attribute_options : "has options"
+    attributes ||--o{ product_attribute_values : "values"
+    attributes ||--o{ variant_attribute_options : "defines variants"
+    attribute_options ||--o{ variant_attribute_options : "selected as"
+    attribute_options ||--o{ product_attribute_values : "selected as"
+</pre>
+</section>
+
+<!-- ORDERS & PAYMENTS -->
+<section class="section" id="orders">
+<h2><span class="badge" style="background:rgba(251,146,60,.15);color:var(--orange)">Domain</span> Orders, Payments & Shipping</h2>
+<p class="desc">5 tables — orders, order_items, order_shipping_adjustments (NEW), payments, shipments</p>
+<pre class="mermaid">
+erDiagram
+    orders {
+        bigint id PK
+        varchar_30 code UK
+        enum order_type "ecommerce print_service"
+        enum status "pending confirmed processing shipped delivered completed cancelled"
+        datetime order_date
+        datetime payment_due
+        enum payment_status "unpaid pending paid failed refunded"
+        decimal_16_2 base_total_price
+        decimal_16_2 tax_amount
+        decimal_16_2 discount_amount
+        decimal_16_2 shipping_cost
+        decimal_16_2 grand_total
+        text note "merged note+notes"
+        varchar_100 shipping_courier
+        varchar_100 shipping_service_name
+        bigint shipping_address_id FK "NEW replaces 8 cols"
+        bigint user_id FK
+        bigint approved_by FK
+        bigint cancelled_by FK
+        bigint handled_by_id FK "NEW was string"
+        varchar_30 payment_method
+        varchar payment_slip
+        varchar attachments
+        timestamp deleted_at
+    }
+    order_items {
+        bigint id PK
+        int qty
+        decimal_16_2 base_price
+        decimal_16_2 base_total
+        decimal_16_2 sub_total
+        varchar_64 sku "snapshot"
+        varchar_20 type "snapshot"
+        varchar name "snapshot"
+        decimal_10_2 weight "was varchar"
+        longtext attributes "JSON"
+        varchar attachments
+        bigint order_id FK "CASCADE"
+        bigint product_id FK "RESTRICT"
+        bigint variant_id FK "SET NULL"
+    }
+    order_shipping_adjustments {
+        bigint id PK "NEW TABLE"
+        bigint order_id FK "CASCADE"
+        varchar_100 original_courier
+        varchar_100 new_courier
+        decimal_16_2 original_cost
+        decimal_16_2 new_cost
+        text note
+        bigint adjusted_by FK
+        timestamp created_at
+    }
+    payments {
+        bigint id PK
+        varchar_50 number
+        decimal_16_2 amount
+        varchar_30 method
+        varchar_20 status
+        varchar token
+        longtext payloads
+        varchar_30 payment_type
+        varchar va_number
+        varchar vendor_name
+        bigint order_id FK "CASCADE"
+        timestamp deleted_at
+    }
+    shipments {
+        bigint id PK
+        varchar_50 track_number
+        varchar_20 status
+        int total_qty
+        int total_weight
+        datetime shipped_at
+        bigint address_id FK "NEW replaces 8 cols"
+        bigint user_id FK
+        bigint order_id FK "CASCADE"
+        bigint shipped_by FK
+        timestamp deleted_at
+    }
+    orders ||--o{ order_items : "contains"
+    orders ||--o{ order_shipping_adjustments : "adjusted"
+    orders ||--o{ payments : "paid via"
+    orders ||--o{ shipments : "shipped"
+    order_items }o--|| products : "product"
+    order_items }o--o| product_variants : "variant"
+    orders }o--|| addresses : "ship to"
+    shipments }o--|| addresses : "deliver to"
+</pre>
+</section>
+
+<!-- PRINT SERVICE -->
+<section class="section" id="print">
+<h2><span class="badge" style="background:rgba(244,114,182,.15);color:var(--pink)">Domain</span> Print Service</h2>
+<p class="desc">5 tables — print_sessions, print_orders, print_files, paper_types, print_types</p>
+<pre class="mermaid">
+erDiagram
+    print_sessions {
+        bigint id PK
+        varchar_32 session_token UK
+        varchar_32 barcode_token UK
+        tinyint is_active
+        enum current_step "upload select payment print complete"
+        timestamp started_at
+        timestamp expires_at
+    }
+    print_orders {
+        bigint id PK
+        varchar order_code UK
+        varchar_20 customer_phone
+        varchar customer_name
+        longtext file_data "JSON"
+        bigint paper_product_id FK
+        bigint paper_variant_id FK
+        varchar print_type
+        int quantity
+        int total_pages
+        decimal_10_2 unit_price
+        decimal_10_2 total_price
+        enum status "pending_upload to cancelled"
+        varchar_50 payment_method
+        enum payment_status "unpaid waiting paid"
+        bigint session_id FK
+        timestamp deleted_at
+    }
+    print_files {
+        bigint id PK
+        bigint print_session_id FK "CASCADE"
+        bigint print_order_id FK "CASCADE"
+        varchar file_path
+        varchar file_name
+        varchar_10 file_type
+        bigint file_size
+        int pages_count
+        tinyint is_processed
+    }
+    paper_types {
+        bigint id PK
+        varchar name UK
+        varchar display_name
+        text description
+        decimal_8_2 price_multiplier
+        tinyint is_active
+        int sort_order
+    }
+    print_types {
+        bigint id PK
+        varchar name UK
+        varchar display_name
+        text description
+        decimal_8_2 price_multiplier
+        tinyint is_active
+        int sort_order
+    }
+    print_sessions ||--o{ print_orders : "has"
+    print_sessions ||--o{ print_files : "files"
+    print_orders ||--o{ print_files : "files"
+    print_orders }o--|| products : "paper product"
+    print_orders }o--|| product_variants : "paper variant"
+</pre>
+</section>
+
+<!-- PROCUREMENT -->
+<section class="section" id="procurement">
+<h2><span class="badge" style="background:rgba(251,191,36,.15);color:var(--yellow)">Domain</span> Procurement & Inventory</h2>
+<p class="desc">5 tables — suppliers, purchases (renamed), purchase_items (renamed), stock_movements, expenses (renamed). Dropped: product_inventories, rekaman_stoks</p>
+<pre class="mermaid">
+erDiagram
+    suppliers {
+        bigint id PK
+        varchar_100 name "was nama"
+        text address "was alamat"
+        varchar_20 phone "was telepon"
+    }
+    purchases {
+        bigint id PK "was pembelians"
+        bigint supplier_id FK "was id_supplier"
+        int total_item
+        decimal_16_2 total_price "was total_harga INT"
+        decimal_5_2 discount "was diskon"
+        decimal_16_2 amount_paid "was bayar INT"
+        enum status "pending completed cancelled"
+        enum payment_method "cash bank_transfer credit"
+        text notes
+        timestamp purchased_at "was waktu"
+    }
+    purchase_items {
+        bigint id PK "was pembelian_details"
+        bigint purchase_id FK "was id_pembelian"
+        bigint product_id FK "was id_produk"
+        bigint variant_id FK "CASCADE"
+        decimal_16_2 purchase_price "was harga_beli INT"
+        int quantity "was jumlah"
+        decimal_16_2 subtotal "was INT"
+    }
+    stock_movements {
+        bigint id PK
+        bigint variant_id FK "CASCADE"
+        bigint product_id FK "NEW direct query"
+        enum movement_type "in out"
+        int quantity
+        int old_stock
+        int new_stock
+        varchar reference_type
+        bigint reference_id
+        varchar reason
+        text notes
+    }
+    expenses {
+        bigint id PK "was pengeluarans"
+        decimal_16_2 amount "was nominal INT"
+        varchar description "was deskripsi"
+        bigint created_by FK "NEW"
+    }
+    suppliers ||--o{ purchases : "supplies"
+    purchases ||--o{ purchase_items : "items"
+    purchase_items }o--|| products : "product"
+    purchase_items }o--o| product_variants : "variant"
+    product_variants ||--o{ stock_movements : "tracked"
+</pre>
+</section>
+
+<!-- HR -->
+<section class="section" id="hr">
+<h2><span class="badge" style="background:rgba(248,113,113,.15);color:var(--red)">Domain</span> Employee HR</h2>
+<p class="desc">3 tables — employees (NEW), employee_performances, employee_bonuses</p>
+<pre class="mermaid">
+erDiagram
+    employees {
+        bigint id PK "NEW TABLE"
+        bigint user_id FK
+        varchar_100 name
+        varchar_20 phone
+        varchar_50 position
+        tinyint is_active
+    }
+    employee_performances {
+        bigint id PK
+        bigint employee_id FK "NEW was string"
+        bigint order_id FK "CASCADE"
+        decimal_15_2 transaction_value
+        timestamp completed_at
+    }
+    employee_bonuses {
+        bigint id PK
+        bigint employee_id FK "NEW was string"
+        decimal_15_2 bonus_amount
+        text description
+        date period_start
+        date period_end
+        text notes
+        bigint given_by FK
+        timestamp given_at
+    }
+    employees ||--o{ employee_performances : "tracked"
+    employees ||--o{ employee_bonuses : "receives"
+    employees }o--o| users : "linked"
+    employee_performances }o--|| orders : "order"
+    employee_bonuses }o--|| users : "given by"
+</pre>
+</section>
+
+<!-- CMS -->
+<section class="section" id="cms">
+<h2><span class="badge" style="background:rgba(92,224,216,.15);color:var(--accent2)">Domain</span> CMS & Misc</h2>
+<p class="desc">4 tables — slides, testimonials, settings, wish_lists</p>
+<pre class="mermaid">
+erDiagram
+    slides {
+        bigint id PK
+        varchar title
+        varchar url
+        int position
+        varchar_20 status
+        text body
+        text path
+        bigint user_id FK
+    }
+    testimonials {
+        bigint id PK
+        varchar name
+        varchar photo
+        varchar testimonial
+    }
+    settings {
+        bigint id PK
+        varchar store_name "was nama_toko"
+        varchar address "was alamat"
+        varchar_20 phone "was telepon"
+        varchar path_logo
+        varchar_150 email
+        varchar instagram
+        varchar facebook
+        varchar twitter
+        varchar youtube
+        varchar maps_url
+    }
+    wish_lists {
+        bigint id PK
+        bigint user_id FK "CASCADE"
+        bigint product_id FK "CASCADE"
+    }
+    users ||--o{ slides : "manages"
+    users ||--o{ wish_lists : "has"
+    products ||--o{ wish_lists : "wishlisted"
+</pre>
+</section>
+
+</main>
+<script>
+mermaid.initialize({theme:'dark',themeVariables:{primaryColor:'#7c5cfc',primaryTextColor:'#e0e0e0',primaryBorderColor:'#2a2a3e',lineColor:'#5ce0d8',secondaryColor:'#1a1a2e',tertiaryColor:'#12121a',fontSize:'13px'},er:{layoutDirection:'TB',minEntityWidth:200}});
+document.querySelectorAll('nav a').forEach(a=>{a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(l=>l.classList.remove('active'));this.classList.add('active')})});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+id)})}})},{threshold:0.3});
+document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
